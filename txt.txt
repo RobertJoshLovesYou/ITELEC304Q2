@@ -1,0 +1,38 @@
+
+print("--- Creating Objects ---")
+
+# Create an instance of a Car
+my_car = Car.objects.create(brand="Toyota", price=500000, doors=4)
+print(f"Created Car: {my_car.brand}")
+
+# Create an instance of a Motorcycle
+my_motorcycle = Motorcycle.objects.create(brand="Honda", price=120000, helmet_included=True)
+print(f"Created Motorcycle: {my_motorcycle.brand}")
+
+print("\n--- Calling the Overridden Methods ---")
+
+# Call the specific vehicle_info() method for the Car object
+car_info = my_car.vehicle_info()
+print(f"Car Info: {car_info}")
+
+# Call the specific vehicle_info() method for the Motorcycle object
+moto_info = my_motorcycle.vehicle_info()
+print(f"Motorcycle Info: {moto_info}")
+
+
+print("\n--- Demonstrating Polymorphism ---")
+# Polymorphism means "many forms". We can treat different objects
+# (Car, Motorcycle) in the same way (as a 'vehicle') and get
+# different, correct behavior.
+
+# Create a list containing different types of objects
+fleet = [my_car, my_motorcycle]
+
+# Loop through the list and call the *same method* on each object
+for vehicle in fleet:
+    # Python automatically calls the correct version of vehicle_info()
+    # based on whether the object is a Car or a Motorcycle.
+    print(vehicle.vehicle_info())
+
+# To exit the shell, type exit() and press Enter
+# exit()
